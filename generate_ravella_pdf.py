@@ -5,7 +5,7 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_ASSETS_DIR = SCRIPT_DIR / "assets"
-DEFAULT_OUTPUT_PDF = SCRIPT_DIR / "Ravella_Website_with_Images.pdf"
+DEFAULT_OUTPUT_PDF = SCRIPT_DIR / "public" / "Ravella_Website_with_Images.pdf"
 WHATSAPP_URL = "https://chat.whatsapp.com/DCRDZqjh2Dy9KAsuHhLw1U"
 
 IMAGE_FILES = {

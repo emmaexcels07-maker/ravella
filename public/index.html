@@ -359,6 +359,13 @@
       font-size: 13px;
     }
 
+    .required {
+      color: #d41f2f;
+      margin-left: 0.28em;
+      font-weight: 700;
+      font-size: 0.95em;
+    }
+
     footer {
       padding: 26px clamp(18px, 4vw, 54px);
       text-align: center;
@@ -509,54 +516,64 @@
           <input type="hidden" name="_captcha" value="false">
 
           <div class="field">
-            <label for="name">Name</label>
+            <label for="name">Name<span class="required">*</span></label>
             <input id="name" name="Name" type="text" autocomplete="name" required>
           </div>
 
           <div class="field">
-            <label for="phone">Phone Number</label>
+            <label for="phone">Phone Number<span class="required">*</span></label>
             <input id="phone" name="Phone Number" type="tel" autocomplete="tel" required>
+          </div>
+          
+          <div class="field">
+            <label for="email">Email Address<span class="required">*</span></label>
+            <input id="email" name="Email Address" type="email" autocomplete="email" required>
           </div>
 
           <div class="field">
-            <label for="whatsapp">WhatsApp Number</label>
+            <label for="whatsapp">WhatsApp Number<span class="required">*</span></label>
             <input id="whatsapp" name="WhatsApp Number" type="tel" autocomplete="tel" required>
+          </div>
+
+          <div class="field">
+            <label for="address"><strong>Delivery Address</strong><span class="required">* (Pay on Delivery only in Lagos)</span></label>
+            <input id="address" name="Delivery Address" type="text" autocomplete="address" required>
           </div>
 
           <div>
             <div class="packages-label">Choose Package</div>
             <div class="packages">
               <label class="package-option">
-                <input type="radio" name="Package" value="Entry - N10,000 - 1 small bottle - 8 PV" required>
-                <span class="package-card"><strong>Entry</strong><span>N10,000 | 1 small bottle | 8 PV</span></span>
+                <input type="radio" name="Package" value="Entry - N15,000 - 1 big bottle - 750ml" required>
+                <span class="package-card"><span>N15,000 | 1 big bottle | 750ml</span></span>
               </label>
               <label class="package-option">
-                <input type="radio" name="Package" value="Ruby - N30,000 - 2 bottles - 24 PV">
-                <span class="package-card"><strong>Ruby</strong><span>N30,000 | 2 bottles | 24 PV</span></span>
+                <input type="radio" name="Package" value="Ruby - N30,000 - 2 bottles">
+                <span class="package-card"><span>N30,000 | 2 bottles</span></span>
               </label>
               <label class="package-option">
-                <input type="radio" name="Package" value="Heritage - N59,000 - 4 bottles - 48 PV">
-                <span class="package-card"><strong>Heritage</strong><span>N59,000 | 4 bottles | 48 PV</span></span>
+                <input type="radio" name="Package" value="Heritage - N59,000 - 4 bottles">
+                <span class="package-card"><span>N59,000 | 4 bottles</span></span>
               </label>
               <label class="package-option">
-                <input type="radio" name="Package" value="Prestige - N130,500 - 9 bottles - 108 PV">
-                <span class="package-card"><strong>Prestige</strong><span>N130,500 | 9 bottles | 108 PV</span></span>
+                <input type="radio" name="Package" value="Prestige - N130,500 - 9 bottles">
+                <span class="package-card"><span>N130,500 | 9 bottles</span></span>
               </label>
               <label class="package-option">
-                <input type="radio" name="Package" value="Royal - N270,000 - 19 bottles - 228 PV">
-                <span class="package-card"><strong>Royal</strong><span>N270,000 | 19 bottles | 228 PV</span></span>
+                <input type="radio" name="Package" value="Royal - N270,000 - 19 bottles">
+                <span class="package-card"><span>N270,000 | 19 bottles</span></span>
               </label>
               <label class="package-option">
-                <input type="radio" name="Package" value="Imperial - N480,000 - 35 bottles - 420 PV">
-                <span class="package-card"><strong>Imperial</strong><span>N480,000 | 35 bottles | 420 PV</span></span>
+                <input type="radio" name="Package" value="Imperial - N480,000 - 35 bottles">
+                <span class="package-card"><span>N480,000 | 35 bottles</span></span>
               </label>
               <label class="package-option">
-                <input type="radio" name="Package" value="Crown Jewel - N690,000 - 51 bottles - 612 PV">
-                <span class="package-card"><strong>Crown Jewel</strong><span>N690,000 | 51 bottles | 612 PV</span></span>
+                <input type="radio" name="Package" value="Crown Jewel - N690,000 - 51 bottles">
+                <span class="package-card"><span>N690,000 | 51 bottles</span></span>
               </label>
               <label class="package-option">
-                <input type="radio" name="Package" value="Supreme - N1,500,000 - 115 bottles - 1380 PV">
-                <span class="package-card"><strong>Supreme</strong><span>N1,500,000 | 115 bottles | 1380 PV</span></span>
+                <input type="radio" name="Package" value="Supreme - N1,500,000 - 115 bottles">
+                <span class="package-card"><span>N1,500,000 | 115 bottles</span></span>
               </label>
             </div>
           </div>

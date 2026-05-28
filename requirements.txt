@@ -1,0 +1,1 @@
+weasyprint>=57.0
