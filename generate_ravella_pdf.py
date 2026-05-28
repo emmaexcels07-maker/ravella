@@ -171,7 +171,7 @@ def build_html(images):
         <div class="cta-box">
             <h2 style="border:none; margin-top:0;">Ready to Transform Your Health?</h2>
             <p>Join our community to see real testimonies and place your order.</p>
-            <a href="{WHATSAPP_URL}" class="cta-button">JOIN WHATSAPP GROUP NOW</a>
+            <a href="{WHATSAPP_URL}" class="cta-button">SEE TESTIMONIES NOW</a>
         </div>
 
         <div class="product-highlight">

@@ -247,6 +247,100 @@
       margin-top: 18px;
     }
 
+    .order-section {
+      background: #fffdf5;
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 460px) minmax(0, 1fr);
+      gap: clamp(26px, 5vw, 58px);
+      align-items: start;
+    }
+
+    .package-board {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid rgba(23, 74, 59, 0.16);
+      box-shadow: 0 14px 34px rgba(23, 74, 59, 0.14);
+    }
+
+    .order-form {
+      display: grid;
+      gap: 18px;
+      padding: clamp(18px, 3vw, 28px);
+      border: 1px solid rgba(23, 74, 59, 0.14);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label,
+    .packages-label {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #c8d3ca;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .package-option {
+      position: relative;
+    }
+
+    .package-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .package-card {
+      display: block;
+      min-height: 100%;
+      padding: 13px;
+      border: 2px solid #d7dfd8;
+      border-radius: 8px;
+      background: #f8fbf5;
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+    }
+
+    .package-card strong {
+      display: block;
+      color: var(--green);
+      font-size: 16px;
+    }
+
+    .package-card span {
+      display: block;
+      color: #3f4f43;
+      font-size: 14px;
+    }
+
+    .package-option input:checked + .package-card {
+      border-color: var(--gold);
+      background: #fff7d9;
+      transform: translateY(-1px);
+    }
+
     .cta {
       text-align: center;
       background: #f3faee;
@@ -296,7 +390,8 @@
       }
 
       .hero,
-      .split {
+      .split,
+      .order-layout {
         grid-template-columns: 1fr;
       }
 
@@ -311,7 +406,8 @@
 
       .feature-list,
       .ailments,
-      .gallery {
+      .gallery,
+      .packages {
         grid-template-columns: 1fr;
       }
     }
@@ -324,8 +420,8 @@
       <span>Ultra Solution Organic Wine</span>
     </div>
     <nav class="actions" aria-label="Primary">
-      <a class="button secondary" href="Ravella_Website_with_Images.pdf">Download PDF</a>
-      <a class="button primary" href="https://chat.whatsapp.com/DCRDZqjh2Dy9KAsuHhLw1U">Join WhatsApp</a>
+      <a class="button secondary" href="#order">Place Order</a>
+      <a class="button primary" href="#order">Order Now</a>
     </nav>
   </header>
 
@@ -336,8 +432,8 @@
         <h1>Nature's Wisdom. Africa's Pride.</h1>
         <p>Ravella Ultra Solution Organic Wine is crafted from natural herbal ingredients for everyday wellness, refreshment, and balance.</p>
         <div class="hero-buttons">
-          <a class="button primary" href="https://chat.whatsapp.com/DCRDZqjh2Dy9KAsuHhLw1U">Join WhatsApp Group</a>
-          <a class="button secondary" href="Ravella_Website_with_Images.pdf" style="background: var(--green);">View PDF</a>
+          <a class="button primary" href="#order">Order Now</a>
+          <a class="button secondary" href="#order" style="background: var(--green);">Place Order</a>
         </div>
       </div>
       <div class="hero-media" role="img" aria-label="Ravella organic wine lifestyle promotion"></div>
@@ -400,11 +496,82 @@
       </div>
     </section>
 
+    <section id="order" class="order-section">
+      <div class="section-inner order-layout">
+        <div>
+          <h2>Place Your Order</h2>
+          <p>Select a package from the list, fill in your contact details, and submit your order.</p>
+          <img class="package-board" src="assets/ravella_packages.jpeg" alt="Ravella package amounts, bottles, and point value table">
+        </div>
+
+        <form class="order-form" action="https://formsubmit.co/oasiswellnesshealth@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Ravella Order">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="Name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="Phone Number" type="tel" autocomplete="tel" required>
+          </div>
+
+          <div class="field">
+            <label for="whatsapp">WhatsApp Number</label>
+            <input id="whatsapp" name="WhatsApp Number" type="tel" autocomplete="tel" required>
+          </div>
+
+          <div>
+            <div class="packages-label">Choose Package</div>
+            <div class="packages">
+              <label class="package-option">
+                <input type="radio" name="Package" value="Entry - N10,000 - 1 small bottle - 8 PV" required>
+                <span class="package-card"><strong>Entry</strong><span>N10,000 | 1 small bottle | 8 PV</span></span>
+              </label>
+              <label class="package-option">
+                <input type="radio" name="Package" value="Ruby - N30,000 - 2 bottles - 24 PV">
+                <span class="package-card"><strong>Ruby</strong><span>N30,000 | 2 bottles | 24 PV</span></span>
+              </label>
+              <label class="package-option">
+                <input type="radio" name="Package" value="Heritage - N59,000 - 4 bottles - 48 PV">
+                <span class="package-card"><strong>Heritage</strong><span>N59,000 | 4 bottles | 48 PV</span></span>
+              </label>
+              <label class="package-option">
+                <input type="radio" name="Package" value="Prestige - N130,500 - 9 bottles - 108 PV">
+                <span class="package-card"><strong>Prestige</strong><span>N130,500 | 9 bottles | 108 PV</span></span>
+              </label>
+              <label class="package-option">
+                <input type="radio" name="Package" value="Royal - N270,000 - 19 bottles - 228 PV">
+                <span class="package-card"><strong>Royal</strong><span>N270,000 | 19 bottles | 228 PV</span></span>
+              </label>
+              <label class="package-option">
+                <input type="radio" name="Package" value="Imperial - N480,000 - 35 bottles - 420 PV">
+                <span class="package-card"><strong>Imperial</strong><span>N480,000 | 35 bottles | 420 PV</span></span>
+              </label>
+              <label class="package-option">
+                <input type="radio" name="Package" value="Crown Jewel - N690,000 - 51 bottles - 612 PV">
+                <span class="package-card"><strong>Crown Jewel</strong><span>N690,000 | 51 bottles | 612 PV</span></span>
+              </label>
+              <label class="package-option">
+                <input type="radio" name="Package" value="Supreme - N1,500,000 - 115 bottles - 1380 PV">
+                <span class="package-card"><strong>Supreme</strong><span>N1,500,000 | 115 bottles | 1380 PV</span></span>
+              </label>
+            </div>
+          </div>
+
+          <button class="button primary" type="submit">Submit Order</button>
+        </form>
+      </div>
+    </section>
+
     <section class="cta">
       <div class="section-inner">
-        <h2>Take a Step Toward Healthy Living</h2>
-        <p>Join the official Ravella WhatsApp group to see updates, ask questions, and place an order.</p>
-        <a class="button primary" href="https://chat.whatsapp.com/DCRDZqjh2Dy9KAsuHhLw1U">Chat With Us on WhatsApp</a>
+        <h2>Chat Us Directly</h2>
+        <p>Need help choosing a package or completing your order? Send us a direct WhatsApp message.</p>
+        <a class="button primary" href="https://wa.me/2349110383994">Chat Us Directly</a>
         <p class="note">This page is for product promotion only and is not medical advice. Speak with a qualified health professional for medical concerns.</p>
       </div>
     </section>
